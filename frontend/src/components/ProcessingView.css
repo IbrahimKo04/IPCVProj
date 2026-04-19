@@ -1,0 +1,108 @@
+.processing-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 24px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.proc-animation { position: relative; }
+.proc-rings {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+}
+.ring-1 {
+  width: 120px; height: 120px;
+  border-top-color: var(--accent);
+  border-right-color: rgba(200,255,0,0.3);
+}
+.ring-2 {
+  width: 88px; height: 88px;
+  border-top-color: var(--purple);
+  border-left-color: rgba(167,139,250,0.3);
+}
+.ring-center {
+  width: 56px; height: 56px;
+  background: var(--bg-2);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.ring-pct {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.proc-current {
+  text-align: center;
+  min-height: 28px;
+}
+.proc-stage-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.proc-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.proc-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.proc-step.done  { opacity: 0.7; }
+.proc-step.active { opacity: 1; }
+
+.step-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hi);
+  background: var(--bg-2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+.proc-step.done .step-dot  { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.proc-step.active .step-dot { border-color: var(--accent); }
+
+.step-pulse {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+}
+.proc-step.active .step-label { color: var(--text); }

@@ -1,0 +1,184 @@
+.config-panel {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-section { display: flex; flex-direction: column; gap: 10px; }
+
+.config-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.config-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+
+.tone-controls { display: flex; align-items: center; gap: 8px; }
+.micro-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.micro-btn:hover { color: var(--accent); border-color: rgba(200,255,0,0.3); }
+.tone-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+/* 5-column grid for 10 tones */
+.tone-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tone-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 6px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.tone-btn:hover { border-color: var(--border-hi); color: var(--text); background: var(--bg-3); }
+.tone-btn.active {
+  background: rgba(200,255,0,0.07);
+  border-color: rgba(200,255,0,0.35);
+  color: var(--accent);
+}
+.tone-emoji { font-size: 14px; line-height: 1; }
+.tone-label { font-size: 10px; font-weight: 500; letter-spacing: 0.02em; }
+.tone-check {
+  position: absolute;
+  top: 3px; right: 5px;
+  font-size: 8px;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+/* Platform */
+.platform-grid { display: flex; gap: 8px; }
+.platform-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.platform-btn:hover { border-color: var(--border-hi); color: var(--text); }
+.platform-btn.active {
+  background: rgba(167,139,250,0.1);
+  border-color: rgba(167,139,250,0.4);
+  color: var(--purple);
+}
+
+/* Advanced toggle */
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-3);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.advanced-toggle:hover { border-color: var(--border-hi); color: var(--text-2); }
+.toggle-arrow { transition: transform 0.2s; font-size: 16px; display: inline-block; }
+.toggle-arrow.open { transform: rotate(90deg); }
+
+/* Advanced params grid */
+.advanced-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.adv-field { display: flex; flex-direction: column; gap: 4px; }
+.adv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.adv-label { font-size: 12px; color: var(--text-2); font-weight: 500; }
+.adv-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  min-width: 24px;
+  text-align: right;
+}
+
+.adv-slider {
+  width: 100%;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.adv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-1);
+}
+.adv-slider::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-1);
+}
+.adv-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  .tone-grid { grid-template-columns: repeat(3, 1fr); }
+  .advanced-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,157 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.logo { display: flex; align-items: baseline; gap: 10px; }
+.logo-main {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.logo-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+}
+
+.header-pills { display: flex; gap: 8px; }
+.pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.pill-green  { border-color: rgba(200,255,0,0.3);  color: var(--accent); background: rgba(200,255,0,0.06); }
+.pill-purple { border-color: rgba(167,139,250,0.3); color: var(--purple); background: rgba(167,139,250,0.06); }
+.pill-pink   { border-color: rgba(255,107,157,0.3); color: var(--pink);   background: rgba(255,107,157,0.06); }
+
+/* ── Main ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 56px 40px 80px;
+}
+
+/* ── Idle layout ── */
+.idle-layout {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.hero { text-align: center; }
+.hero-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.accent-text { color: var(--accent); }
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+}
+
+/* ── Generate button ── */
+.generate-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 24px;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.generate-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.generate-btn:active { transform: translateY(0) scale(0.99); }
+.btn-arrow { font-size: 20px; }
+
+/* ── Ghost button ── */
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border-hi);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ghost-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+/* ── Error view ── */
+.error-view {
+  text-align: center;
+  padding: 80px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.error-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,80,80,0.15);
+  border: 1px solid rgba(255,80,80,0.3);
+  color: #ff5050;
+  font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.error-view h2 { font-size: 20px; font-weight: 700; }
+.error-msg {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+/* ── Footer ── */
+.app-footer {
+  padding: 20px 40px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+.footer-sep { opacity: 0.4; }
